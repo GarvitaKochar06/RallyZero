@@ -12,7 +12,7 @@
 <section id="arena">
 <div class="cabinet">
 <div class="game" id="game">
-<div class="board"><div class="team"><i></i><span id="leftName">YOU</span></div><div class="scores"><b id="a">0</b><div>FIRST TO 5<small id="rally">RALLY 00</small></div><b id="b">0</b></div><div class="team right"><span id="rightName">NOVA</span><i></i></div></div>
+<div class="board"><div class="team"><i id="pilot"></i><span id="leftName">YOU</span></div><div class="scores"><b id="a">0</b><div>FIRST TO 5<small id="rally">RALLY 00</small></div><b id="b">0</b></div><div class="team right"><span id="rightName">NOVA</span><i id="rival"></i></div></div>
 <div class="view"><canvas width="1600" height="688" id="court" aria-label="Rally Zero court. Defend the left goal with W and S or drag up and down."></canvas>
 <div id="message" role="status"></div></div>
 <div class="controls"><div id="tips">Move <kbd>W</kbd><kbd>S</kbd> or drag</div><button id="go">▶ &nbsp; Start match</button><div class="endtools"><button id="replay" hidden>Replay</button><button id="reset" title="Reset match">↻ Reset</button><button id="full" aria-label="Toggle fullscreen" title="Fullscreen">⛶</button></div></div>
@@ -25,7 +25,7 @@
 <div class="head"><div><div class="eyebrow">REINFORCEMENT LEARNING</div><h1>Training lab</h1></div><button class="primary" id="try">Play checkpoint ↗</button></div>
 <div class="stats"><div>Training episodes<b>800,000</b></div><div>Final return rate<b id="finalRate"></b></div><div>Improvement<b id="gain"></b></div><div>Test shots per run<b>5,000</b></div></div>
 <div class="labgrid"><article><h2>Return rate by episode</h2><p>Each point uses the same seeded test sequence. Select a checkpoint below to see its result.</p><svg id="chart" viewBox="0 0 680 290" role="img" aria-label="Return rate by episode. See the evaluation table for exact values."></svg><div class="levels" id="checkpoints"></div></article>
-<article><div class="eyebrow">POLICY INSPECTOR</div><h2 id="inspect"></h2><div class="big" id="rate"></div><p id="hits"></p><div id="meter"></div><button id="run">Run 5,000 test shots</button><p id="verified" role="status"></p></article></div>
+<article><div class="eyebrow">POLICY INSPECTOR</div><div id="hero"></div><h2 id="inspect"></h2><div class="big" id="rate"></div><p id="hits"></p><div id="meter"></div><button id="run">Run 5,000 test shots</button><p id="verified" role="status"></p></article></div>
 <article class="method"><h2>What did the agent learn?</h2><p>On each tick it chooses up, hold or down using the disc height, vertical velocity, ticks to impact and paddle position. Q-learning updates an action table after each move. A return earns +1 and a miss earns −1, with small distance penalties.</p><p>Each training episode is one incoming shot. Test shots begin at random positions with 1–20 ticks left, so some are impossible to reach. The untrained policy holds still. These results measure returns, not match wins. Matches add a reaction delay as rallies speed up.</p><details><summary>All evaluation points</summary><table><thead><tr><th>Episodes</th><th>Returns</th><th>Return rate</th></tr></thead><tbody id="rows"></tbody></table></details></article>
 </section>
 <footer>RALLY ZERO &nbsp; / &nbsp; BY GARVITA KOCHAR <a href="https://github.com/GarvitaKochar06/RallyZero" target="_blank" rel="noopener">Source code ↗</a></footer>

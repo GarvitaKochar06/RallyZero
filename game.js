@@ -36,6 +36,7 @@ function reset(){
   scores=[0,0];best=0;replay=[];$('replay').hidden=true;mode='ready';serve();say('');
   $('go').textContent=watching?'▶  Watch match':'▶  Start match';
   $('leftName').textContent=watching?'ROOKIE':'YOU';
+  $('pilot').innerHTML=portrait(watching?1:4);$('rival').innerHTML=portrait(level);
   $('rightName').textContent=names[level].toUpperCase();
   $('tips').innerHTML=watching?'AI exhibition':'Move <kbd>W</kbd><kbd>S</kbd> or drag';
   $('setupInfo').textContent=level===0?'Untrained baseline · The paddle holds still.':
@@ -177,24 +178,31 @@ function mark(id,selected){
 const logs=training.history,rate=h=>(100*h.hits/training.count).toFixed(1)+'%';
 function inspectLevel(i){
   inspect=i;mark('checkpoints',i);const record=logs.find(h=>h.n===training.policies[i].n);
+  $('hero').innerHTML=portrait(i);
   $('inspect').textContent=names[i]+' / '+record.n.toLocaleString('en-US');
   $('rate').textContent=rate(record);$('meter').innerHTML='<i style="width:'+rate(record)+'"></i>';
   $('hits').textContent=record.hits.toLocaleString('en-US')+' returns from 5,000 shots';
   $('verified').textContent='';
 }
-// Mirrored pixel sprites, one per checkpoint.
+// Five original pilots, drawn in helmet, visor and armour layers.
 function portrait(i){
-  const rows=[
-    [0,0,7,15,28,31,14,9],
-    [8,4,15,31,27,31,10,17],
-    [16,25,15,31,19,29,15,10],
-    [17,27,31,14,25,30,13,19]
+  const [shell,shade,light,glass]=[
+    ['#abb9ce','#46516b','#ecf5ff','#fff2a9'],
+    ['#83ed4b','#266824','#ddff90','#ffed68'],
+    ['#ff9523','#b23613','#ffe56d','#78ffff'],
+    ['#fb3d91','#86209f','#ffabe7','#faff71'],
+    ['#23dfed','#1b5398','#b4ffff','#ffffff']
   ][i];
-  let path='';
-  rows.forEach((row,y)=>{
-    for(let x=0;x<10;x++) if(row & (16>>Math.min(x,9-x))) path+='M'+x+' '+y+'h1v1h-1z';
-  });
-  return '<svg aria-hidden="true" viewBox="0 0 10 8" shape-rendering="crispEdges"><path fill="currentColor" d="'+path+'"/></svg>';
+  const accessory=[
+    '<path d="M65 29V6h5v23" fill="#687695"/><path d="M61 3h13v10H61z" fill="#ff6849"/>',
+    '<path d="M20 31 5 8l29 10 28-4L86 3l-8 34Z" fill="'+shell+'"/><path d="m12 14 14 7-5 5zm57 5 11-9-5 15" fill="'+shade+'"/>',
+    '<path d="M32 21 38 5 84 1 62 24 86 17 72 36" fill="'+shell+'"/><path d="m38 5 46-4-39 9-9 11" fill="'+light+'"/>',
+    '<path d="M18 38 3 19 2 1l17 19 20 3L51 1l7 19 15-2L94 0l-6 27-22 16" fill="'+shell+'"/><path d="M94 0 77 28 65 29 82 15M2 1l8 23 12 2" fill="'+light+'"/>',
+    '<path d="M19 32 11 9l26 11L63 8l16 25" fill="'+shade+'"/><path d="M35 20 59 4 50 21" fill="'+light+'"/>'
+  ][i];
+  const eyes=['M21 46h10v4H21zm19 0h11v4H40z','M19 42h11v11H19zm21 0h12v11H40z','M17 42l38 2-7 7H23z','M17 40l14 8-3 5-10-6zm20 9 18-10-4 10-12 5z','M16 43h39l-6 7H23z'][i];
+  return '<svg aria-hidden="true" viewBox="0 0 96 90"><g fill="'+shade+'"><path d="m2 90 7-17 26-12h27l26 9 8 20"/><path fill="'+shell+'" d="M0 88 9 71l17-5-5 14-11 10zm54 2 10-18 16-6 12 9 4 15"/><path fill="'+light+'" d="m64 72 16-6 12 9-14-4-19 10M0 88l9-17 17-5-14 9"/><path fill="#101127" d="m17 90 9-22 40-6-17 28"/>'+accessory+
+  '<path d="M12 34 24 18l34-5 19 14 2 33-20 15-32 2-13-15z"/><path fill="'+shell+'" d="m12 34 12-16 34-5 10 15-6 31-20 14-19-2-10-13z"/><path fill="'+light+'" d="m12 34 12-16 34-5-25 9-9 10z"/><path fill="#13152c" d="m12 36 49-2-4 21-23 7-19-6z"/><path fill="#34304f" d="m15 38 44-2-4 4-36 3z"/><path fill="'+glass+'" d="'+eyes+'"/><path fill="'+shade+'" d="m21 60 13 4 17-6-9 12-15 1z"/><path fill="#141323" d="m59 37 14-6 10 8-2 16-14 7-9-7z"/><path fill="'+shell+'" d="m64 40 11-4 5 5-2 11-11 5-5-5z"/><path fill="'+light+'" d="m68 43 8-3-2 9-8 3z"/><path fill="'+glass+'" d="m67 81 13-5 4 4-20 7z"/></g></svg>';
 }
 for(const id of ['levels','checkpoints']){
   training.policies.forEach(({n},i)=>{
