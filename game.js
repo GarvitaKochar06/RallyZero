@@ -39,7 +39,7 @@ function reset(){
   $('rightName').textContent=names[level].toUpperCase();
   $('tips').innerHTML=watching?'AI exhibition':'Move <kbd>W</kbd><kbd>S</kbd> or drag';
   $('setupInfo').textContent=level===0?'Untrained baseline · The paddle holds still.':
-    'Q-learning · '+training.policies[level].n.toLocaleString('en-US')+' training shots · Changing level resets the match.';
+    ''+training.policies[level].n.toLocaleString('en-US')+' training shots. Switching rivals resets the score.';
   for(const id of ['watch','human'])$(id).setAttribute('aria-pressed',String((id==='watch')===watching));
   mark('levels',level);
 }
@@ -182,10 +182,24 @@ function inspectLevel(i){
   $('hits').textContent=record.hits.toLocaleString('en-US')+' returns from 5,000 shots';
   $('verified').textContent='';
 }
+// Mirrored pixel sprites, one per checkpoint.
+function portrait(i){
+  const rows=[
+    [0,0,7,15,28,31,14,9],
+    [8,4,15,31,27,31,10,17],
+    [16,25,15,31,19,29,15,10],
+    [17,27,31,14,25,30,13,19]
+  ][i];
+  let path='';
+  rows.forEach((row,y)=>{
+    for(let x=0;x<10;x++) if(row & (16>>Math.min(x,9-x))) path+='M'+x+' '+y+'h1v1h-1z';
+  });
+  return '<svg aria-hidden="true" viewBox="0 0 10 8" shape-rendering="crispEdges"><path fill="currentColor" d="'+path+'"/></svg>';
+}
 for(const id of ['levels','checkpoints']){
   training.policies.forEach(({n},i)=>{
     const btn=document.createElement('button');
-    btn.innerHTML=names[i]+'<small>'+(n?n/1000+'k shots':'Untrained')+'</small>';
+    btn.innerHTML=portrait(i)+'<span>'+names[i]+'<small>'+(n?n/1000+'k shots':'Untrained')+'</small></span>';
     btn.onclick=()=>{if(id==='levels'){if(level!==i){level=i;reset()}}else inspectLevel(i)};
     $(id).append(btn);
   });
