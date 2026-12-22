@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090b16"><title>Rally Zero — Arcade AI</title>
+<meta name="description" content="Play a neon paddle duel against a reinforcement learning agent and inspect four stages of its training.">
+<link rel="stylesheet" href="style.css"><link rel="icon" href="mark.svg">
+</head><body>
+<header><div class="wrap top"><div class="brand"><img src="mark.svg" width="37" height="37" alt="">RALLY<span>ZERO</span></div>
+<nav><button id="arenaTab" aria-pressed="true">Arena</button><button id="labTab" aria-pressed="false">Training lab</button></nav>
+<div class="tools"><button id="sound" aria-label="Enable sound" title="Toggle sound">Sound off</button><button id="help" aria-label="How to play">?</button></div></div></header>
+<main class="wrap">
+<section id="arena">
+<div class="head"><div><div class="eyebrow">01 &nbsp; / &nbsp; ARCADE SERIES</div><h1>Rally Zero<span>.</span></h1></div>
+<div class="modes"><button id="human" aria-pressed="true">You vs AI</button><button id="watch" aria-pressed="false">AI vs AI</button></div></div>
+<div class="game" id="game">
+<div class="board"><div class="team"><i></i><span id="leftName">YOU</span></div><div class="scores"><b id="a">0</b><div>FIRST TO 5<small id="rally">RALLY 00</small></div><b id="b">0</b></div><div class="team right"><span id="rightName">NOVA</span><i></i></div></div>
+<div class="view"><canvas width="1600" height="688" id="court" aria-label="Rally Zero court. Defend the left goal with W and S or drag up and down."></canvas>
+<div id="message" role="status"></div></div>
+<div class="controls"><div id="tips">Move <kbd>W</kbd><kbd>S</kbd> or drag</div><button id="go">▶ &nbsp; Start match</button><div class="endtools"><button id="replay" hidden>Replay</button><button id="reset" title="Reset match">↻ Reset</button><button id="full" aria-label="Toggle fullscreen" title="Fullscreen">⛶</button></div></div>
+</div>
+<div class="setup"><div><div class="eyebrow">OPPONENT</div><h2>Select AI level</h2></div><div class="levels" id="levels"></div></div>
+<div class="sub" id="setupInfo"></div>
+</section>
+<section id="lab" hidden>
+<div class="head"><div><div class="eyebrow">02 &nbsp; / &nbsp; REINFORCEMENT LEARNING</div><h1>Training lab<span>.</span></h1></div><button class="primary" id="try">Play checkpoint ↗</button></div>
+<div class="stats"><div>Training episodes<b>800,000</b></div><div>Final return rate<b id="finalRate"></b></div><div>Improvement<b id="gain"></b></div><div>Test shots per run<b>5,000</b></div></div>
+<div class="labgrid"><article><h2>Return rate by episode</h2><p>Each point uses the same seeded test sequence. Select a checkpoint below to see its result.</p><svg id="chart" viewBox="0 0 680 290" role="img" aria-label="Return rate by episode. See the evaluation table for exact values."></svg><div class="levels" id="checkpoints"></div></article>
+<article><div class="eyebrow">POLICY INSPECTOR</div><h2 id="inspect"></h2><div class="big" id="rate"></div><p id="hits"></p><div id="meter"></div><button id="run">Run 5,000 test shots</button><p id="verified" role="status"></p></article></div>
+<article class="method"><h2>What did the agent learn?</h2><p>On each tick it chooses up, hold or down using the disc height, vertical velocity, ticks to impact and paddle position. Q-learning updates an action table after each move. A return earns +1 and a miss earns −1, with small distance penalties.</p><p>Each training episode is one incoming shot. Test shots begin at random positions with 1–20 ticks left, so some are impossible to reach. The untrained policy holds still. These results measure returns, not match wins. Matches add a reaction delay as rallies speed up.</p><details><summary>All evaluation points</summary><table><thead><tr><th>Episodes</th><th>Returns</th><th>Return rate</th></tr></thead><tbody id="rows"></tbody></table></details></article>
+</section>
+<footer>RALLY ZERO &nbsp; / &nbsp; BY GARVITA KOCHAR <a href="https://github.com/GarvitaKochar06/RallyZero" target="_blank" rel="noopener">Source code ↗</a></footer>
+</main>
+<dialog id="rules"><form method="dialog"><button class="close">Close ×</button></form><div class="eyebrow">FIELD GUIDE</div><h2>How to play</h2><p>Defend the cyan goal on the left. First to five wins.</p><p>Hold W / S or ↑ / ↓, or drag vertically anywhere on the court. Hit near a paddle tip to send a steeper return. The disc speeds up after each hit.</p><p>Replay shows the last point at a fixed speed. Press Space to start, pause or resume. Switch to AI vs AI to watch a 20k agent challenge your selected model. Changing mode or level resets the score.</p></dialog>
+<script src="physics.js"></script><script src="model.js"></script><script src="art.js"></script><script src="game.js"></script>
+</body></html>
